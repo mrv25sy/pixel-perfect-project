@@ -14,7 +14,465 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      areas: {
+        Row: {
+          active: boolean
+          archived: boolean
+          color: string
+          created_at: string
+          id: string
+          is_sample: boolean
+          name: string
+          position: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          archived?: boolean
+          color?: string
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          name: string
+          position?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          active?: boolean
+          archived?: boolean
+          color?: string
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          name?: string
+          position?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_focus: {
+        Row: {
+          created_at: string
+          date: string
+          done: boolean
+          id: string
+          is_sample: boolean
+          position: number
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          done?: boolean
+          id?: string
+          is_sample?: boolean
+          position?: number
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          done?: boolean
+          id?: string
+          is_sample?: boolean
+          position?: number
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      goal_milestones: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          done: boolean
+          goal_id: string
+          id: string
+          is_sample: boolean
+          position: number
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          done?: boolean
+          goal_id: string
+          id?: string
+          is_sample?: boolean
+          position?: number
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          done?: boolean
+          goal_id?: string
+          id?: string
+          is_sample?: boolean
+          position?: number
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goal_milestones_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goals: {
+        Row: {
+          area_id: string | null
+          created_at: string
+          current_value: number
+          deadline: string | null
+          description: string | null
+          id: string
+          is_sample: boolean
+          status: string
+          target: number | null
+          title: string
+          unit: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area_id?: string | null
+          created_at?: string
+          current_value?: number
+          deadline?: string | null
+          description?: string | null
+          id?: string
+          is_sample?: boolean
+          status?: string
+          target?: number | null
+          title: string
+          unit?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          area_id?: string | null
+          created_at?: string
+          current_value?: number
+          deadline?: string | null
+          description?: string | null
+          id?: string
+          is_sample?: boolean
+          status?: string
+          target?: number | null
+          title?: string
+          unit?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goals_area_id_fkey"
+            columns: ["area_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      habit_entries: {
+        Row: {
+          created_at: string
+          date: string
+          habit_id: string
+          id: string
+          is_sample: boolean
+          updated_at: string
+          user_id: string
+          value: number
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          habit_id: string
+          id?: string
+          is_sample?: boolean
+          updated_at?: string
+          user_id?: string
+          value?: number
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          habit_id?: string
+          id?: string
+          is_sample?: boolean
+          updated_at?: string
+          user_id?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "habit_entries_habit_id_fkey"
+            columns: ["habit_id"]
+            isOneToOne: false
+            referencedRelation: "habits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      habits: {
+        Row: {
+          archived: boolean
+          area_id: string | null
+          created_at: string
+          days: number[]
+          frequency: string
+          goal_id: string | null
+          id: string
+          is_sample: boolean
+          name: string
+          target: number
+          unit: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          archived?: boolean
+          area_id?: string | null
+          created_at?: string
+          days?: number[]
+          frequency?: string
+          goal_id?: string | null
+          id?: string
+          is_sample?: boolean
+          name: string
+          target?: number
+          unit?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          archived?: boolean
+          area_id?: string | null
+          created_at?: string
+          days?: number[]
+          frequency?: string
+          goal_id?: string | null
+          id?: string
+          is_sample?: boolean
+          name?: string
+          target?: number
+          unit?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "habits_area_id_fkey"
+            columns: ["area_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "habits_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          area_id: string | null
+          completed_at: string | null
+          created_at: string
+          deadline: string | null
+          description: string | null
+          goal_id: string | null
+          id: string
+          is_sample: boolean
+          name: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          goal_id?: string | null
+          id?: string
+          is_sample?: boolean
+          name: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          area_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          goal_id?: string | null
+          id?: string
+          is_sample?: boolean
+          name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_area_id_fkey"
+            columns: ["area_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "projects_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settings: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          onboarded: boolean
+          priorities: string[]
+          theme: string
+          tracking: string[]
+          updated_at: string
+          user_id: string
+          xp_habit: number
+          xp_milestone: number
+          xp_project: number
+          xp_task: number
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          onboarded?: boolean
+          priorities?: string[]
+          theme?: string
+          tracking?: string[]
+          updated_at?: string
+          user_id?: string
+          xp_habit?: number
+          xp_milestone?: number
+          xp_project?: number
+          xp_task?: number
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          onboarded?: boolean
+          priorities?: string[]
+          theme?: string
+          tracking?: string[]
+          updated_at?: string
+          user_id?: string
+          xp_habit?: number
+          xp_milestone?: number
+          xp_project?: number
+          xp_task?: number
+        }
+        Relationships: []
+      }
+      tasks: {
+        Row: {
+          area_id: string | null
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          due_date: string | null
+          estimated_minutes: number | null
+          id: string
+          is_sample: boolean
+          notes: string | null
+          priority: string
+          project_id: string | null
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          estimated_minutes?: number | null
+          id?: string
+          is_sample?: boolean
+          notes?: string | null
+          priority?: string
+          project_id?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          area_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          estimated_minutes?: number | null
+          id?: string
+          is_sample?: boolean
+          notes?: string | null
+          priority?: string
+          project_id?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_area_id_fkey"
+            columns: ["area_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
