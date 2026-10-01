@@ -11,4 +11,5 @@ export const AREA_CLASSES: Record<string, { dot: string; text: string; soft: str
   slate: { dot: "bg-area-slate", text: "text-area-slate", soft: "bg-area-slate/12", bar: "bg-area-slate" },
 };
 
-export const areaClass = (color?: string | null) => AREA_CLASSES[color ?? "slate"] ?? AREA_CLASSES.slate;
+const FALLBACK = { dot: "bg-area-slate", text: "text-area-slate", soft: "bg-area-slate/12", bar: "bg-area-slate" };
+export const areaClass = (color?: string | null) => AREA_CLASSES[color ?? "slate"] ?? FALLBACK;
