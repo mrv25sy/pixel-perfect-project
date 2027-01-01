@@ -7,3 +7,8 @@
 - [x] Replace sidebar and marked labels with top navigation.
 - [x] Add centered welcome and clearly labeled preview business totals, with the uploaded VICE logo and favicon.
 - [x] Check desktop/mobile navigation, logo loading, Settings, fund and Dispatch dialogs; existing tests pass.
+
+# Clean premium overview
+- [x] Replace the summary card with centered figures over a purple glow.
+- [x] Use separate fund icons and remove all sample business data.
+- [x] Check desktop/mobile and empty fund/dispatch screens.
