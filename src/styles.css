@@ -61,3 +61,58 @@ main { max-width:1320px; margin:0 auto; padding:42px 46px 24px; } .page-heading 
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }
 
 @media(max-width:480px) { .fund-column .compact-fund .sparkline { height:50px; min-height:50px; } .logo-setting { padding:12px; gap:12px; } .logo-reset { display:block; margin:6px 0 0; } .custom-logo.small { width:28px; height:28px; } }
+
+/* Top-only navigation and centered business overview */
+.dashboard-shell { display:block; }
+.main-wrap { margin-left:0; width:100%; }
+.topbar { height:88px; padding-inline:max(32px,calc((100vw - 1120px)/2)); gap:28px; }
+.topbar .brand { margin-left:0; min-width:145px; }
+.topbar .brand .custom-logo { width:23px; height:39px; }
+.top-navigation { display:flex; align-items:center; gap:8px; }
+.top-navigation .nav-item { margin:0; padding:11px 17px; gap:9px; }
+.top-actions { gap:22px; }
+.header-profile { display:flex; align-items:center; gap:10px; }
+.header-profile strong { display:block; font-size:11px; font-weight:500; }
+.header-profile span { display:block; font-size:9px; color:var(--muted-foreground); margin-top:4px; }
+main { max-width:1184px; padding:48px 32px 40px; }
+.welcome-heading { text-align:center; margin:8px 0 34px; }
+.welcome-heading h1 { font-size:clamp(30px,3.4vw,44px); letter-spacing:-1.7px; font-weight:500; margin:0; }
+.welcome-heading p { font-size:12px; color:var(--muted-foreground); margin:13px 0 0; }
+.business-summary { position:relative; overflow:hidden; padding:26px 28px 20px; border:1px solid oklch(.65 .12 299 / .22); border-radius:16px; background:radial-gradient(ellipse at 50% -70%,oklch(.43 .23 300 / .45),transparent 75%),linear-gradient(115deg,oklch(.16 .025 290),oklch(.15 .03 290)); }
+.summary-caption { display:flex; justify-content:center; align-items:center; gap:14px; color:var(--muted-foreground); font-size:10px; }
+.summary-caption>span:first-child { letter-spacing:1.6px; text-transform:uppercase; }
+.summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:31px 0 26px; }
+.summary-stat { text-align:center; padding:6px 16px; min-width:0; }
+.summary-stat + .summary-stat { border-left:1px solid var(--border); }
+.summary-stat h2 { font-size:11px; color:var(--muted-foreground); font-weight:450; margin:0 0 13px; }
+.summary-value { font-size:clamp(28px,3.8vw,49px); font-weight:550; letter-spacing:-1.9px; line-height:1.2; white-space:nowrap; }
+.summary-value>span { font-size:.38em; letter-spacing:0; font-weight:400; color:var(--muted-foreground); }
+.summary-stat p { font-size:9px; color:var(--muted-foreground); display:flex; align-items:center; justify-content:center; gap:4px; margin:12px 0 0; }
+.profit-stat .summary-value,.profit-stat p { color:var(--success); }
+.summary-footnote { border-top:1px solid var(--border); padding-top:16px; text-align:center; color:var(--muted-foreground); font-size:8px; }
+#overview { scroll-margin-top:20px; }
+@media(max-width:760px) {
+ .topbar { height:auto; min-height:78px; padding:18px 23px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; }
+ .topbar .brand { min-width:0; font-size:24px; }
+ .top-navigation { grid-row:2; grid-column:1 / -1; justify-content:center; border-top:1px solid var(--border); padding-block:10px; }
+ .top-navigation .nav-item { font-size:11px; padding:10px 18px; }
+ .top-actions { gap:12px; }
+ .header-profile>div:last-child { display:none; }
+ main { padding:32px 23px; }
+ .welcome-heading { margin:6px 0 26px; }
+ .welcome-heading p { font-size:11px; }
+ .business-summary { padding:23px 14px 17px; }
+ .summary-stat { padding-inline:9px; }
+ .summary-value { font-size:29px; letter-spacing:-1px; }
+ .summary-stat h2 { font-size:10px; }
+ .summary-stat p { font-size:8px; }
+}
+@media(max-width:480px) {
+ .summary-grid { grid-template-columns:1fr; margin:20px 18px; }
+ .summary-stat { padding:19px 0; }
+ .summary-stat + .summary-stat { border-left:0; border-top:1px solid var(--border); }
+ .summary-stat h2 { margin-bottom:8px; }
+ .summary-value { font-size:42px; }
+ .summary-stat p { margin-top:8px; font-size:9px; }
+ .summary-caption { flex-direction:column; gap:9px; }
+}

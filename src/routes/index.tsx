@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowRight, ArrowUpRight, Box, Check, ChevronDown, CarTaxiFront, LayoutDashboard, Plus, Settings, Truck } from "lucide-react";
+import { ArrowDownLeft, ArrowRight, ArrowUpRight, Box, Check, CarTaxiFront, LayoutDashboard, Plus, Settings, Truck } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { mockOrders, splitTripCost } from "@/lib/dispatch";
+import viceLogo from "@/assets/vice-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -23,7 +24,7 @@ const funds = [
 ] as const;
 
 function Mark({ small = false }: { small?: boolean }) {
-  return <svg className={small ? "vice-mark small" : "vice-mark"} viewBox="0 0 50 42" fill="none" aria-hidden="true"><path d="M0 2H15L25 23L35 2H50L29 40H21L0 2Z" fill="currentColor" /><path d="M25 23L35 2H50L30 14Z" fill="var(--primary-highlight)" /></svg>;
+  return <img className={small ? "custom-logo small" : "custom-logo"} src={viceLogo.url} alt="" width={38} height={38} fetchPriority={small ? "auto" : "high"}/>;
 }
 
 function Sparkline({ id }: { id: string }) {
@@ -73,21 +74,27 @@ function Index() {
   function openDispatch() { setTicketCreated(false); setDispatchOpen(true); }
 
   return <div className="dashboard-shell">
-    <aside className="sidebar">
-      <a className="brand" href="#overview" aria-label="VICE home">{logoFor("workspace")}<span>VICE<span className="brand-dot">®</span></span></a>
-      <div className="workspace-label">WORKSPACE</div>
-      <nav aria-label="Main navigation">
-        <a className="nav-item active" href="#overview"><LayoutDashboard size={18}/><span>Overview</span><span className="nav-active-dot"/></a>
-        <a className="nav-item" href="#funds"><Box size={18}/><span>Your funds</span><span className="nav-count">02</span></a>
-      </nav>
-      <div className="sidebar-bottom"><button className="nav-item settings-nav" onClick={() => setSettingsOpen(true)}><Settings size={18}/><span>Settings</span></button><div className="profile"><div className="avatar">A</div><div><strong>Ahmad</strong><span>Workspace owner</span></div><span className="profile-dot"/></div></div>
-    </aside>
     <div className="main-wrap">
-      <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div className="top-actions"><button className="settings-button" onClick={() => setSettingsOpen(true)} aria-label="Open Settings"><Settings size={17}/></button><div className="mobile-avatar">A</div></div></header>
+      <header className="topbar">
+        <a className="brand" href="#overview" aria-label="VICE home">{logoFor("workspace")}<span>VICE<span className="brand-dot">®</span></span></a>
+        <nav className="top-navigation" aria-label="Main navigation">
+          <a className="nav-item active" href="#overview" aria-current="page"><LayoutDashboard size={17}/><span>Overview</span></a>
+          <a className="nav-item" href="#funds"><Box size={17}/><span>Your funds</span></a>
+        </nav>
+        <div className="top-actions"><button className="settings-button" onClick={() => setSettingsOpen(true)} aria-label="Open Settings"><Settings size={17}/></button><div className="header-profile"><div className="avatar">A</div><div><strong>Ahmad</strong><span>Workspace owner</span></div></div></div>
+      </header>
       <main id="overview">
-        <div className="page-heading"><div><div className="eyebrow"><span/> THE BIG PICTURE</div><h1>Your business.<br className="mobile-break"/> In perspective.</h1></div><span className="live-label"><span/> All systems looking good</span></div>
-        <section className="hero" aria-label="Business balance"><div className="hero-topline"><span>Total balance</span><span className="currency-chip">SP <ChevronDown size={12}/></span></div><div className="hero-number">680,000 <span>SP</span></div><div className="hero-bottom"><div className="profit"><ArrowUpRight size={19}/> Profit: <strong>345,600 SP</strong></div><span className="currency-description">SYP <span>Syrian Pound</span></span></div><div className="hero-orbit" aria-hidden="true"/><span className="hero-note">A little progress. Every day.</span></section>
-        <section className="funds-section" id="funds"><div className="section-heading"><h2>Your funds <span>02</span></h2><span>Two boxes. One vision.</span></div><div className="fund-grid">{funds.map((item) => <div key={item.id} className={`fund-column ${item.id}`}><button className={`fund-card ${item.id === "bahaa" ? "compact-fund" : ""}`} onClick={() => setActiveFund(item.id)} aria-label={`Open ${item.name}`}><div className="fund-card-heading"><div className={`fund-icon ${item.id}`}>{logoFor(item.id, true)}</div><div className="fund-name"><h3>{item.name}</h3><span>{item.subtitle}</span></div><span className="fund-arrow"><ArrowUpRight size={20}/></span></div><div className="fund-balance">{money(item.balance)} <span>SP</span></div><div className="fund-growth"><ArrowUpRight size={15}/> +{item.growth} SP <span>(+{item.percentage}%)</span></div><Sparkline id={item.id}/><div className="fund-footer"><span><Box size={15}/>{item.orders} orders</span><span className="active-status"><i/>Active</span></div></button>{item.id === "bahaa" && <button className="dispatch-card" onClick={openDispatch}><span className="taxi-icon"><CarTaxiFront size={24}/></span><span className="dispatch-card-copy"><strong>Dispatch</strong><small>Plan your next trip</small></span><Plus size={18}/></button>}</div>)}</div></section>
+        <div className="welcome-heading"><h1>Welcome to VICE.</h1><p>Your vision. Your growth. All in one place.</p></div>
+        <section className="business-summary" aria-label="All-time business overview">
+          <div className="summary-caption"><span>VICE, at a glance</span><span className="sample-label">Preview data · All time</span></div>
+          <div className="summary-grid">
+            <div className="summary-stat"><h2>Total revenue</h2><div className="summary-value">680,000 <span>SP</span></div><p>Across your business</p></div>
+            <div className="summary-stat profit-stat"><h2>Total profit</h2><div className="summary-value">345,600 <span>SP</span></div><p><ArrowUpRight size={14}/> Your business earnings</p></div>
+            <div className="summary-stat"><h2>Total orders</h2><div className="summary-value">{money(funds.reduce((total, item) => total + item.orders, 0))}</div><p>All-time orders · Both boxes</p></div>
+          </div>
+          <div className="summary-footnote">Syrian Pound (SYP) · Sample figures, not live business totals</div>
+        </section>
+        <section className="funds-section" id="funds"><div className="section-heading"><h2>Your funds <span>02</span></h2></div><div className="fund-grid">{funds.map((item) => <div key={item.id} className={`fund-column ${item.id}`}><button className={`fund-card ${item.id === "bahaa" ? "compact-fund" : ""}`} onClick={() => setActiveFund(item.id)} aria-label={`Open ${item.name}`}><div className="fund-card-heading"><div className={`fund-icon ${item.id}`}>{logoFor(item.id, true)}</div><div className="fund-name"><h3>{item.name}</h3><span>{item.subtitle}</span></div><span className="fund-arrow"><ArrowUpRight size={20}/></span></div><div className="fund-balance">{money(item.balance)} <span>SP</span></div><div className="fund-growth"><ArrowUpRight size={15}/> +{item.growth} SP <span>(+{item.percentage}%)</span></div><Sparkline id={item.id}/><div className="fund-footer"><span><Box size={15}/>{item.orders} orders</span><span className="active-status"><i/>Active</span></div></button>{item.id === "bahaa" && <button className="dispatch-card" onClick={openDispatch}><span className="taxi-icon"><CarTaxiFront size={24}/></span><span className="dispatch-card-copy"><strong>Dispatch</strong><small>Plan your next trip</small></span><Plus size={18}/></button>}</div>)}</div></section>
         <section className="activity-section"><div className="section-heading"><h2>Latest activity</h2><span className="sample-label">Preview data</span></div><div className="activity-list">{[
           { name: "Order payment received", detail: "VC-1028 · Omar Khalil", box: "Vice Box", amount: "+48,000", time: "12 minutes ago", color: "vice" },
           { name: "Order payment received", detail: "VB-0971 · Yara Hassan", box: "Vice x Bahaa", amount: "+65,000", time: "38 minutes ago", color: "bahaa" },

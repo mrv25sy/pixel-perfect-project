@@ -3,7 +3,7 @@
 - [x] Add the Dispatch ticket and item-count split with mock orders.
 - [x] Check desktop/mobile presentation and ticket calculations.
 
-# Dashboard refinement
-- [ ] Remove marked content and move taxi Dispatch below the shorter secondary fund.
-- [ ] Align fund headings and add preview-only logo controls in Settings.
-- [ ] Check desktop/mobile layout, image changes/reset, and Dispatch.
+# Top navigation redesign
+- [x] Replace sidebar and marked labels with top navigation.
+- [x] Add centered welcome and clearly labeled preview business totals, with the uploaded VICE logo and favicon.
+- [x] Check desktop/mobile navigation, logo loading, Settings, fund and Dispatch dialogs; existing tests pass.
