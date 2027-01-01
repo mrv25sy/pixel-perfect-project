@@ -75,12 +75,12 @@ function Index() {
   return <div className="dashboard-shell">
     <div className="main-wrap">
       <header className="topbar">
-        <a className="brand" href="#overview" aria-label="VICE home">{logoFor("workspace")}<span>VICE<span className="brand-dot">®</span></span></a>
+        <a className="brand" href="#overview" aria-label="VICE home"><span>VICE<span className="brand-dot">®</span></span></a>
         <nav className="top-navigation" aria-label="Main navigation">
           <a className="nav-item active" href="#overview" aria-current="page"><LayoutDashboard size={17}/><span>Overview</span></a>
           <a className="nav-item" href="#funds"><Box size={17}/><span>Your funds</span></a>
         </nav>
-        <div className="top-actions"><button className="settings-button" onClick={() => setSettingsOpen(true)} aria-label="Open Settings"><Settings size={17}/></button><div className="header-profile"><div className="avatar"><Package size={14}/></div><div><strong>VICE</strong><span>Workspace</span></div></div></div>
+        <div className="top-actions"><button className="settings-button" onClick={() => setSettingsOpen(true)} aria-label="Open Settings"><Settings size={17}/></button></div>
       </header>
       <main id="overview">
         <section className="welcome-overview" aria-label="Business overview">
