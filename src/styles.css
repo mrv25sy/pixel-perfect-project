@@ -76,7 +76,8 @@ main { max-width:1320px; margin:0 auto; padding:42px 46px 24px; } .page-heading 
 .header-profile span { display:block; font-size:9px; color:var(--muted-foreground); margin-top:4px; }
 main { max-width:1184px; padding:48px 32px 40px; }
 .welcome-overview { text-align:center; padding:18px 0 46px; }
-.welcome-overview h1 { font-size:clamp(24px,2.8vw,34px); letter-spacing:-1px; font-weight:500; margin:0 0 24px; }
+.welcome-overview h1 { font-family:var(--font-display); font-size:clamp(38px,4.6vw,58px); letter-spacing:-1.8px; line-height:1.15; font-weight:400; margin:0 0 28px; }
+.welcome-overview h1 em { font-weight:400; }
 .revenue-label { font-size:13px; color:var(--muted-foreground); margin:0 0 10px; }
 .revenue-value { font-size:clamp(54px,7vw,82px); font-weight:550; letter-spacing:-3px; line-height:1.1; }
 .revenue-value span { font-size:.38em; font-weight:400; letter-spacing:0; color:var(--muted-foreground); }
@@ -114,3 +115,36 @@ main { max-width:1184px; padding:48px 32px 40px; }
  .summary-stat p { margin-top:8px; font-size:9px; }
  .summary-caption { flex-direction:column; gap:9px; }
 }
+
+/* Minimal header and preview box manager */
+:root { --font-display:'Cormorant Garamond',Georgia,serif; }
+.box-manager { max-width:560px; }
+.add-box-form { display:grid; gap:8px; }
+.add-box-form>label { color:var(--muted-foreground); font-size:11px; }
+.add-box-form>div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+.manager-action { display:inline-flex; justify-content:center; align-items:center; gap:6px; border:1px solid var(--border); border-radius:7px; background:var(--secondary); color:var(--foreground); padding:10px 12px; font-size:11px; }
+.box-setting { border:1px solid var(--border); border-radius:12px; padding:17px; display:grid; gap:15px; }
+.box-setting-heading { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; }
+.box-setting-heading>strong { font-size:13px; font-weight:500; overflow-wrap:anywhere; }
+.box-setting .logo-preview { width:40px; height:40px; }
+.box-status-switch { display:flex; align-items:center; gap:6px; font-size:10px; border:0; color:var(--muted-foreground); background:none; padding:6px 0; }
+.box-status-switch>span { width:27px; height:16px; border:1px solid var(--border); border-radius:20px; background:var(--secondary); position:relative; }
+.box-status-switch>span:after { content:''; position:absolute; width:10px; height:10px; top:2px; left:2px; border-radius:50%; background:var(--muted-foreground); }
+.box-status-switch[aria-checked='true'] { color:var(--success); }
+.box-status-switch[aria-checked='true']>span { background:var(--success); }
+.box-status-switch[aria-checked='true']>span:after { left:13px; background:var(--background); }
+.icon-options { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.icon-options button { display:grid; place-items:center; height:39px; border:1px solid var(--border); background:var(--background); color:var(--muted-foreground); border-radius:7px; }
+.icon-options button:hover,.icon-options button[aria-pressed='true'] { color:var(--primary-highlight); border-color:var(--primary-highlight); background:var(--secondary); }
+.box-setting-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.remove-box { display:inline-flex; align-items:center; gap:5px; font-size:10px; border:0; background:none; color:var(--destructive); padding:6px 0; }
+.remove-confirmation { border-top:1px solid var(--border); padding-top:12px; }
+.remove-confirmation p { font-size:12px; margin:0 0 5px; }
+.remove-confirmation>span { font-size:10px; color:var(--muted-foreground); }
+.remove-confirmation>div { display:flex; gap:18px; margin-top:10px; }
+.inactive-fund { opacity:.65; }
+.fund-footer .inactive-status { color:var(--muted-foreground); }
+.inactive-status i { background:var(--muted-foreground); }
+.no-boxes { grid-column:1 / -1; }
+@media(max-width:760px) { .topbar { padding:18px 23px; } }
+@media(max-width:480px) { .box-setting { padding:12px; } .box-setting-heading { gap:9px; } .box-setting-heading>strong { font-size:11px; } .box-status-switch { font-size:9px; } .welcome-overview h1 { letter-spacing:-1px; } }

@@ -12,3 +12,8 @@
 - [x] Replace the summary card with centered figures over a purple glow.
 - [x] Use separate fund icons and remove all sample business data.
 - [x] Check desktop/mobile and empty fund/dispatch screens.
+
+# Box manager and cinematic welcome
+- [x] Remove top tabs and restyle the welcome heading.
+- [x] Replace Settings with preview box icon, add/remove, and active controls.
+- [x] Check box rules and desktop/mobile interactions.
