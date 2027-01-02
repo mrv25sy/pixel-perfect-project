@@ -17,3 +17,8 @@
 - [x] Remove top tabs and restyle the welcome heading.
 - [x] Replace Settings with preview box icon, add/remove, and active controls.
 - [x] Check box rules and desktop/mobile interactions.
+
+# Box pages and colors
+- [ ] Share preview box settings across page navigation.
+- [ ] Add dedicated box pages and color controls with matching order labels.
+- [ ] Check color rules and desktop/mobile navigation.

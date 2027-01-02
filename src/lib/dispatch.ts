@@ -1,4 +1,4 @@
-export type DispatchOrder = { id: string; fund: "vice" | "bahaa"; customer: string; product: string; items: number; amount: number };
+export type DispatchOrder = { id: string; fund: string; customer: string; product: string; items: number; amount: number };
 
 export const mockOrders: DispatchOrder[] = [];
 
